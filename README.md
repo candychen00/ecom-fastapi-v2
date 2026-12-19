@@ -4,11 +4,15 @@ A FastAPI service that serves fake e-commerce data (products, orders, customers,
 
 Deployed on **Render**.
 
+<br>
+
 ## Tech stack
 
 - Python 3.12, managed with uv
 - FastAPI
 - Faker, for generating the fake data
+
+<br>
 
 ## Getting started
 
@@ -34,6 +38,8 @@ uv run --env-file .env fastapi dev api/main.py
 
 The API runs at http://127.0.0.1:8000, with interactive docs at http://127.0.0.1:8000/docs.
 
+<br>
+
 ## Authentication
 
 Every endpoint needs the API key in the `X-API-Key` header. A missing or wrong key returns `401 Unauthorized`.
@@ -43,6 +49,8 @@ curl -H "X-API-Key: your-secret-key" "http://127.0.0.1:8000/kafka_pj/fake_users?
 ```
 
 In the `/docs` page, click **Authorize** and enter the key.
+
+<br>
 
 ## Endpoints
 
@@ -61,6 +69,8 @@ In the `/docs` page, click **Authorize** and enter the key.
 | GET | `/kafka_pj/fake_orders/product_list` | none | Fixed list of 20 products used in orders |
 | GET | `/kafka_pj/fake_users` | `num` (1–20, default 1) | Fake users with free or premium membership |
 
+<br>
+
 ## Project structure
 
 ```
@@ -72,6 +82,8 @@ api/
     ├── airlflow_pj.py   # /airflow_pj routes
     └── kafka_pj.py      # /kafka_pj routes
 ```
+
+<br>
 
 ## Deployment
 
