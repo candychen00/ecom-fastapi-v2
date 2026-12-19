@@ -1,4 +1,5 @@
-from fastapi import FastAPI, Query
+
+from fastapi import FastAPI, Query, APIRouter
 from faker import Faker
 import random
 
@@ -6,18 +7,22 @@ from datetime import date, datetime
 from zoneinfo import ZoneInfo
 from uuid import uuid4
 
-from products import product_list, country_list
+from api.lists import product_list, country_list
 
 
 
-# Create FastAPI application
-app = FastAPI()
+
+router = APIRouter(
+    prefix="/kafka_pj",
+    tags= ["Kafka Project"]
+)
+
 
 Faker.seed(1234)
 fake = Faker('en_US')
 
 
-@app.get("/fake_customers")
+@router.get("/fake_customers")
 def get_fake_customers(
             num: int = Query(default=1, ge=1, le=50)
     ):
@@ -36,7 +41,7 @@ def get_fake_customers(
 
 
 
-@app.get("/fake_orders")
+@router.get("/fake_orders")
 def get_fake_orders(
         num: int = Query(default=1, ge=1, le=50)
     ):
@@ -75,7 +80,7 @@ def get_fake_orders(
 
 
 
-@app.get("/fake_orders/product_list")
+@router.get("/fake_orders/product_list")
 def get_fake_orders_product_list():
     return product_list
 
@@ -84,7 +89,7 @@ def get_fake_orders_product_list():
 KAFKA PROJECT
 """
 
-@app.get("/fake_users")
+@router.get("/fake_users")
 def get_fake_users(num: int = Query(default=1, ge=1, le=20)):
     user_to_return = []
 
@@ -100,4 +105,3 @@ def get_fake_users(num: int = Query(default=1, ge=1, le=20)):
         })
 
     return user_to_return
-
