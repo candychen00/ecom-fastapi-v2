@@ -1,5 +1,7 @@
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
+from faker import Faker
+from datetime import date
 
 from api.lists import airflow_product_list
 
@@ -9,6 +11,13 @@ router = APIRouter(
     prefix = "/airflow_pj",
     tags= ["Airflow Project"]
 )
+
+
+Faker.seed(1234)
+fake = Faker('en_US')
+
+
+
 
 
 @router.get("/product_list")
