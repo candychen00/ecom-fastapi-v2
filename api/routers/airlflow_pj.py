@@ -13,8 +13,8 @@ router = APIRouter(
 )
 
 
-Faker.seed(1234)
 fake = Faker('en_US')
+fake.seed_instance()
 
 
 
